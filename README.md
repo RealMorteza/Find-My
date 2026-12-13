@@ -28,6 +28,11 @@ The project focuses on listing management, searching, viewing item details, auth
 
 In-app messaging, automated item matching, notifications, and online ownership verification are not included in the current scope. Physical handover and ownership verification take place outside the system.
 
+## Backend (Flask + SQLite)
+
+A REST backend implementing the SRS and design documents is available in [`backend/`](backend/).
+See [`backend/README.md`](backend/README.md) for setup and [`backend/API.md`](backend/API.md) for endpoint contracts.
+
 ## Documentation
 
 Project requirements and design documents are available in the [`docs/`](docs/) directory.

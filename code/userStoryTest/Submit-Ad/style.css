@@ -482,3 +482,32 @@ select {
     transition: none !important;
   }
 }
+
+
+/* ---------- API login panel ---------- */
+.auth-card {
+  max-width: 520px;
+  margin: 56px auto;
+}
+.auth-card .page-sub {
+  margin-bottom: 22px;
+}
+.auth-card input[type="email"],
+.auth-card input[type="password"] {
+  width: 100%;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 11px 14px;
+}
+.auth-error {
+  color: var(--error);
+  min-height: 1.8em;
+  margin: 0 0 10px;
+}
+[hidden] {
+  display: none !important;
+}
