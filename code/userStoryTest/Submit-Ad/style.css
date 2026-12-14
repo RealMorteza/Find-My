@@ -1,7 +1,7 @@
 :root{--blue:#123e65;--ink:#172d42;--gray:#5d6c7b;--line:#e0e6ec;--bg:#f6f8fa;--pale:#eaf1f8;--red:#ae313e}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.9 FaNum,IranYekan,Tahoma,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.9 FaNum,IranYekan,Vazirmatn,Tahoma,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
 .wrap{width:min(90%,1536px);margin-inline:auto}
 main{flex:1}
 .row,.brand,nav,.tabs,.actions,#search,.meta{display:flex;align-items:center;gap:16px}
@@ -24,7 +24,7 @@ button:disabled{opacity:.5;cursor:wait}
 .light,.tabs button[aria-pressed=true]{background:white;border-color:var(--line);color:var(--blue)}
 input,textarea,select{width:100%;min-width:0;display:block}
 input{text-align:right}
-input[type=email],input[type=password]{font-family:IranYekan,Tahoma,sans-serif}
+input[type=email],input[type=password]{font-family:IranYekan,Vazirmatn,Tahoma,sans-serif}
 label,legend{display:block;font-size:14px}
 label>input,label>select,label>textarea{margin-top:7px;font-weight:400}
 textarea{resize:vertical}

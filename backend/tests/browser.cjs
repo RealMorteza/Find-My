@@ -28,7 +28,17 @@ async function main() {
     if (require('node:fs').existsSync(localFonts)) {
       assert.deepEqual(fonts.sort(),['400','500','700']);
     } else {
-      assert(await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes('Tahoma')));
+      const loaded = await page.evaluate(async () => {
+        const family = getComputedStyle(document.body).fontFamily;
+        const faces = [...document.fonts].filter(f => f.family === 'Vazirmatn');
+        const usedByPage = faces.some(f => f.status === 'loaded');
+        const weights = await Promise.all([400, 500, 700].map(async weight => {
+          const matches = await document.fonts.load(weight + ' 16px Vazirmatn', 'آگهی ۱۴۰۵ Find My');
+          return matches.length >= 2 && matches.every(f => f.status === 'loaded');
+        }));
+        return family.includes('Vazirmatn') && usedByPage && weights.every(Boolean);
+      });
+      assert(loaded, 'Bundled Vazirmatn should render Persian and Latin text at all three weights');
     }
     await click('#signup');
     await visible('#signupHelp');
